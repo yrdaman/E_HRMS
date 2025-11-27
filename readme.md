@@ -1,140 +1,166 @@
-# E-HRMS (Electronic Human Resource Management System) Backend 🏢
+# 🚀 E-HRMS — Electronic Human Resource Management System (Backend)
 
-This project is a centralized backend API for a complete Human Resource Management System, built with FastAPI and PostgreSQL.
-
-It provides a secure, role-based API for managing all core HR workflows.
-
----
-
-## Core Modules Implemented 📦
-
-- **Authentication (JWT)** 🔐  
-  Secure user registration and login (/auth/login) with role-based access control.
-
-- **Employee Management** 👥  
-  Full CRUD (Create, Read, Update, Delete) for all employee records, including personal data and salary information.
-
-- **Attendance Management** ⏰  
-  API endpoints for employees to clock-in and clock-out, with logic to prevent duplicates.
-
-- **Leave Management** 📝  
-  A complete workflow for employees to request leave and for Admins/HR to approve or reject those requests.
-
-- **Payroll Automation** 💰  
-  A complex module to generate detailed payslips. It automatically calculates a pro-rated base salary, deductions from approved leave, and net pay for any given pay period.
+A centralized backend API for a complete Human Resource Management System, built with FastAPI and PostgreSQL.  
+It provides secure authentication, employee management, attendance tracking, leave workflows, and automated payroll processing.
 
 ---
 
-## Tech Stack 🛠️
+## 📦 Core Modules Implemented
 
-- Framework: FastAPI ⚡  
-- Database: PostgreSQL 🐘  
-- ORM: SQLAlchemy 🧱  
-- Authentication: JWT (passlib, python-jose) 🔐  
-- Validation: Pydantic ✅
+### 🔐 Authentication (JWT)
+- Secure user login (/auth/login)  
+- Password hashing  
+- Role-based access (Admin, HR, Employee)
 
----
+### 👥 Employee Management
+- Full CRUD operations  
+- Personal info + salary details  
+- Admin-controlled
 
-## How to Run This Project ▶️
+### ⏰ Attendance Management
+- Clock-in / Clock-out system  
+- Duplicate prevention logic  
+- Attendance logs
 
-1. Clone/Download the Project:
+### 📝 Leave Management
+- Leave request submission  
+- Admin/HR approval or rejection  
+- Leave history tracking
 
-   git clone [https://github.com/yrdaman/E_HRMS.git]  
-   cd ehrms_project
-
-2. Create a `.env` file:  
-   In the main project folder (where `app/` is), create a file named `.env` and add your database URL:
-
-   ```
-   # Example .env file
-   DATABASE_URL=postgresql://your_postgres_user:your_password@localhost/ehrms_db
-   JWT_SECRET_KEY=a_very_long_and_random_string_for_security
-   ```
-
-3. Create the Database:  
-   You must manually create the PostgreSQL database:
-
-   ```
-   CREATE DATABASE ehrms_db;
-   ```
-
-4. Create Virtual Environment & Install Dependencies:
-
-   ```
-   # Create venv
-   py -3.12 -m venv venv
-
-   # Activate venv (Windows)
-   .\venv\Scripts\activate
-
-   # Install all required libraries
-   pip install -r requirements.txt
-   ```
-
-5. Run the Server:
-
-   ```
-   uvicorn app.main:app --reload
-   ```
-
-6. Test the API:  
-   Go to http://127.0.0.1:8000/docs to see and test all available API endpoints.
+### 💰 Payroll Automation
+- Auto calculates base salary  
+- Deduction from approved leaves  
+- Generates net salary & payslip-ready data
 
 ---
 
-## Project Structure 📁
+## 🛠️ Tech Stack
+- FastAPI (Python)  
+- PostgreSQL  
+- SQLAlchemy ORM  
+- Pydantic  
+- JWT (python-jose, passlib)
 
+---
+
+## ▶️ How to Run This Project
+
+1️⃣ Clone the repository  
+```
+git clone https://github.com/yrdaman/E_HRMS.git
+cd E_HRMS
+```
+
+2️⃣ Create .env file
+
+Create a .env file in the project root:
+
+```
+DATABASE_URL=postgresql://your_user:your_password@localhost/ehrms_db
+JWT_SECRET_KEY=your_long_random_secret_key
+```
+
+3️⃣ Create the database  
+```
+CREATE DATABASE ehrms_db;
+```
+
+4️⃣ Install dependencies
+```
+py -3.12 -m venv venv
+./venv/Scripts/activate
+pip install -r requirements.txt
+```
+
+5️⃣ (Optional) Seed dummy data
+```
+python app/seed.py
+```
+
+This creates:
+- Dummy admin
+- Dummy employee
+- Sample employees
+- Attendance history
+- Leave requests
+- Payroll entries
+
+6️⃣ Run the server
+```
+uvicorn app.main:app --reload
+```
+
+API Docs:  
+👉 http://127.0.0.1:8000/docs
+
+---
+
+## 📁 Project Structure
 ```
 E_HRMS
-    |   .gitignore
-    |   readme.md
-    |   requirements.txt
-    |   
-    \---app
-        |   main.py
-        |   __init__.py
-        |   
-        +---auth
-        |       dependencies.py
-        |       models.py
-        |       router.py
-        |       schemas.py
-        |       service.py
-        |       __init__.py
-        |       
-        +---core
-        |       config.py
-        |       database.py
-        |       __init__.py
-        |       
-        \---modules
-            |   __init__.py
-            |
-            +---attendance
-            |       models.py
-            |       router.py
-            |       schemas.py
-            |       service.py
-            |       __init__.py
-            |
-            +---employee
-            |       models.py
-            |       router.py
-            |       schemas.py
-            |       service.py
-            |       __init__.py
-            |
-            +---leave
-            |       models.py
-            |       router.py
-            |       schemas.py
-            |       service.py
-            |       __init__.py
-            |
-            \---payroll
-                    models.py
-                    router.py
-                    schemas.py
-                    service.py
-                    __init__.py
+│── .gitignore
+│── readme.md
+│── requirements.txt
+│
+└── app
+    │── main.py
+    │── __init__.py
+    │
+    ├── auth
+    │   ├── dependencies.py
+    │   ├── models.py
+    │   ├── router.py
+    │   ├── schemas.py
+    │   ├── service.py
+    │   └── __init__.py
+    │
+    ├── core
+    │   ├── config.py
+    │   ├── database.py
+    │   └── __init__.py
+    │
+    └── modules
+        ├── attendance
+        │   ├── models.py
+        │   ├── router.py
+        │   ├── schemas.py
+        │   ├── service.py
+        │   └── __init__.py
+        │
+        ├── employee
+        │   ├── models.py
+        │   ├── router.py
+        │   ├── schemas.py
+        │   ├── service.py
+        │   └── __init__.py
+        │
+        ├── leave
+        │   ├── models.py
+        │   ├── router.py
+        │   ├── schemas.py
+        │   ├── service.py
+        │   └── __init__.py
+        │
+        └── payroll
+            ├── models.py
+            ├── router.py
+            ├── schemas.py
+            ├── service.py
+            └── __init__.py
 ```
+
+---
+
+## 🧱 API Overview (Quick Reference)
+
+Module | Method(s) | Endpoint
+---|---:|---
+Auth | POST | /auth/login
+Employees | CRUD | /modules/employee
+Attendance | GET/POST | /modules/attendance
+Leave | GET/POST/PUT | /modules/leave
+Payroll | POST | /modules/payroll/calculate
+
+---
+
+📌 License: MIT License
