@@ -16,6 +16,22 @@ app = FastAPI(
     description="Backend API for the E-Human Resource Management System",
     version="0.1.0"
 )
+# --- CORS Middleware ---
+from fastapi.middleware.cors import CORSMiddleware
+
+origins = [
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "*"
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.on_event("startup")
 def startup_create_tables():
@@ -74,4 +90,5 @@ def test_admin_route(current_user: User = Depends(is_admin)):
     """
     A test endpoint to check if Admin role is working.
     """
+
     return current_user
